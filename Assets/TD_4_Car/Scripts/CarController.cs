@@ -27,9 +27,6 @@ public class CarController : MonoBehaviour
     private float maxAcceleration = 30.0f;
     [SerializeField]
     private float brakeAcceleration = 50.0f;
-
-    [SerializeField]
-    private float turnSensitivity = 1.0f;
     [SerializeField]
     private float maxSteerAngle = 30.0f;
 
@@ -68,6 +65,7 @@ public class CarController : MonoBehaviour
 
     void Move()
     {
+        //Exercice 4.1: appliquer un moment cinétique en fonction de moveInput et de maxAcceleration
         foreach(Wheel wheel in wheels)
         {
             wheel.WheelCollider.motorTorque = moveInput * 600 * maxAcceleration * Time.deltaTime;
@@ -76,11 +74,12 @@ public class CarController : MonoBehaviour
 
     void Steer()
     {
-        foreach(Wheel wheel in wheels)
+        //Exercice 4.1: appliquer un angle de direction aux roues avant basé sur steerInput et maxSteerAngle
+        foreach (Wheel wheel in wheels)
         {
             if (wheel.Axel == ECarAxel.Front)
             {
-                float steerAngle = steerInput * turnSensitivity * maxSteerAngle;
+                float steerAngle = steerInput * maxSteerAngle;
                 wheel.WheelCollider.steerAngle = Mathf.Lerp(wheel.WheelCollider.steerAngle, steerAngle, 0.6f);
             }
         }
@@ -88,6 +87,7 @@ public class CarController : MonoBehaviour
 
     void Brake()
     {
+        //Exercice 4.1: appliquer un couple de freinage basé sur brakeAcceleration, lorsqu'on appuies sur espace, sinon laisser ce couple à 0
         if (Input.GetKey(KeyCode.Space) || moveInput == 0)
         {
             foreach (Wheel wheel in wheels)
@@ -106,7 +106,7 @@ public class CarController : MonoBehaviour
 
     void AnimateWheels()
     {
-        foreach(var wheel in wheels)
+        foreach(Wheel wheel in wheels)
         {
             Quaternion rot;
             Vector3 pos;
