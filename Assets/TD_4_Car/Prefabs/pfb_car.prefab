@@ -44,7 +44,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4911801690285341936}
-  - component: {fileID: 4363561355599030965}
   m_Layer: 0
   m_Name: wheel-front-right
   m_TagString: Untagged
@@ -67,45 +66,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9216227103095079301}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &4363561355599030965
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 285755837643869040}
-  serializedVersion: 2
-  m_Center: {x: 0.25, y: 0.05, z: 0}
-  m_Radius: 0.28
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.1
-  m_ForceAppPointDistance: 0
-  m_Mass: 20
-  m_WheelDampingRate: 0.25
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &942640752888655787
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,7 +191,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1390414396376816505}
-  - component: {fileID: 5803239296520534800}
   m_Layer: 0
   m_Name: wheel-front-left
   m_TagString: Untagged
@@ -254,45 +213,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9216227103095079301}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &5803239296520534800
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1326917670170807338}
-  serializedVersion: 2
-  m_Center: {x: -0.25, y: 0.05, z: 0}
-  m_Radius: 0.28
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.1
-  m_ForceAppPointDistance: 0
-  m_Mass: 20
-  m_WheelDampingRate: 0.25
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &3184977832465183609
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,20 +606,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wheels:
   - WheelMesh: {fileID: 4399785508581718737}
-    WheelCollider: {fileID: 1201093102665349564}
+    WheelCollider: {fileID: 0}
     Axel: 1
   - WheelMesh: {fileID: 981453805087441992}
-    WheelCollider: {fileID: 3199800322276276793}
+    WheelCollider: {fileID: 0}
     Axel: 1
   - WheelMesh: {fileID: 8867126158993313660}
-    WheelCollider: {fileID: 5803239296520534800}
+    WheelCollider: {fileID: 0}
     Axel: 0
   - WheelMesh: {fileID: 8166136648398027867}
-    WheelCollider: {fileID: 4363561355599030965}
+    WheelCollider: {fileID: 0}
     Axel: 0
   maxAcceleration: 30
   brakeAcceleration: 50
-  turnSensitivity: 1
   maxSteerAngle: 30
 --- !u!1 &7079787614735211550
 GameObject:
@@ -710,7 +629,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7414913252995492243}
-  - component: {fileID: 3199800322276276793}
   m_Layer: 0
   m_Name: wheel-back-right
   m_TagString: Untagged
@@ -733,45 +651,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9216227103095079301}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &3199800322276276793
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7079787614735211550}
-  serializedVersion: 2
-  m_Center: {x: 0.25, y: 0.05, z: 0}
-  m_Radius: 0.28
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.1
-  m_ForceAppPointDistance: 0
-  m_Mass: 20
-  m_WheelDampingRate: 0.25
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &8166136648398027867
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,7 +743,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6329949778953658334}
-  - component: {fileID: 1201093102665349564}
   m_Layer: 0
   m_Name: wheel-back-left
   m_TagString: Untagged
@@ -887,45 +765,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9216227103095079301}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!146 &1201093102665349564
-WheelCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8497246327038032559}
-  serializedVersion: 2
-  m_Center: {x: -0.25, y: 0.05, z: 0}
-  m_Radius: 0.28
-  m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.1
-  m_ForceAppPointDistance: 0
-  m_Mass: 20
-  m_WheelDampingRate: 0.25
-  m_ForwardFriction:
-    m_ExtremumSlip: 0.4
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.8
-    m_AsymptoteValue: 0.5
-    m_Stiffness: 1
-  m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 1
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_Enabled: 1
-  m_ProvidesContacts: 0
 --- !u!1 &8867126158993313660
 GameObject:
   m_ObjectHideFlags: 0

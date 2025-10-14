@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UpdateVsFixedUpdate : MonoBehaviour
 {
-    // Exercice 1.1 observez l'ordre d'appel d'Update, de LateUpdate et de FixedUpdate
+    // Exercice 1.1 observez l'ordre d'appel d'Update, de LateUpdate et de FixedUpdate, en fonction de différents framerates
     void Start()
     {
         QualitySettings.vSyncCount = 0;
@@ -15,7 +15,7 @@ public class UpdateVsFixedUpdate : MonoBehaviour
 
 
         // Test 2
-        Application.targetFrameRate = 24;
+        // Application.targetFrameRate = 24;
     }
 
     void Update()

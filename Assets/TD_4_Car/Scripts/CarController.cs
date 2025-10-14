@@ -68,7 +68,7 @@ public class CarController : MonoBehaviour
         //Exercice 4.1: appliquer un moment cinétique en fonction de moveInput et de maxAcceleration
         foreach(Wheel wheel in wheels)
         {
-            wheel.WheelCollider.motorTorque = moveInput * 600 * maxAcceleration * Time.deltaTime;
+
         }
     }
 
@@ -79,8 +79,7 @@ public class CarController : MonoBehaviour
         {
             if (wheel.Axel == ECarAxel.Front)
             {
-                float steerAngle = steerInput * maxSteerAngle;
-                wheel.WheelCollider.steerAngle = Mathf.Lerp(wheel.WheelCollider.steerAngle, steerAngle, 0.6f);
+
             }
         }
     }
@@ -92,14 +91,14 @@ public class CarController : MonoBehaviour
         {
             foreach (Wheel wheel in wheels)
             {
-                wheel.WheelCollider.brakeTorque = 300 * brakeAcceleration * Time.deltaTime;
+
             }
         }
         else
         {
             foreach (Wheel wheel in wheels)
             {
-                wheel.WheelCollider.brakeTorque = 0;
+
             }
         }
     }
