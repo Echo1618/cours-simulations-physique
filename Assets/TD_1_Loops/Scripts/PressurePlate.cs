@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -9,39 +10,31 @@ public class PressurePlate : MonoBehaviour, IPointerClickHandler, IPointerEnterH
     private float pressTime;
     private float pressDuration = 1.5f;
 
-    // Exercice 1.3: décommentez ce code
+    // Exercice 1.3: dï¿½commentez ce code
     public void OnPointerClick(PointerEventData eventData)
     {
-        //PressAndRelease();
+        PressAndRelease();
     }
 
     private void PressAndRelease()
     {
-        pressed = true;
-        pressTime = Time.time;
-        animator.SetBool("Pressed", true);
+        StartCoroutine(RefreshCoroutine());
     }
 
-    void Update()
+    IEnumerator RefreshCoroutine()
     {
-        if (pressed)
-        {
-            if (Time.time > pressTime + pressDuration)
-            {
-                pressed = false;
-                animator.SetBool("Pressed", false);
-            }
-        }
+        yield return new WaitForSeconds(pressDuration);
+        animator.SetBool("Pressed", false);
     }
 
 
-    // Exercice 1.2: décommentez ce code
+    // Exercice 1.2: dï¿½commentez ce code
     public void OnPointerEnter(PointerEventData eventData)
     {
-        //animator.SetBool("Pressed", true);
+        //  animator.SetBool("Pressed", true);
     }
 
-    // Exercice 1.2: décommentez ce code
+    // Exercice 1.2: dï¿½commentez ce code
     public void OnPointerExit(PointerEventData eventData)
     {
         //animator.SetBool("Pressed", false);

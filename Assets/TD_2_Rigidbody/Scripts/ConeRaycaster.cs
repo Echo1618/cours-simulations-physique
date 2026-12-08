@@ -3,6 +3,7 @@
 public class ConeRaycaster : MonoBehaviour
 {
     [SerializeField] private LayerMask m_LayerMask;
+    [SerializeField] private float m_ForceFactor = 1f;
 
     void Update()
     {
@@ -10,9 +11,13 @@ public class ConeRaycaster : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            
+
             //TODO: appliquer une force au point de contact avec le Cone
+
+            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, m_LayerMask))
+                if (hit.rigidbody) hit.rigidbody.AddForce((ray.direction - ray.origin) * m_ForceFactor, ForceMode.Impulse);
+
         }
-        
+
     }
 }
