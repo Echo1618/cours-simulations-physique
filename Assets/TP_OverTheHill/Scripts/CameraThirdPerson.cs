@@ -9,6 +9,7 @@ public class CameraThirdPerson : MonoBehaviour {
     [SerializeField] private float m_distance = 3f;
     [SerializeField] private float m_smoothSensitivity = 3f;
     [SerializeField] private float m_mouseSensitivity = 3f;
+    [SerializeField] private bool m_cursorVisibility = true;
 
     [SerializeField] private float m_minPitch = -20;
     [SerializeField] private float m_maxPitch = 80;
@@ -17,7 +18,7 @@ public class CameraThirdPerson : MonoBehaviour {
 
     private void Start() {
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.visible = m_cursorVisibility;
     }
 
     private void LateUpdate() {

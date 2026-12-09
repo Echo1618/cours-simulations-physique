@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class TruckController : MonoBehaviour
-{
+public class TruckController : MonoBehaviour {
     [Serializable]
-    private struct Wheel
-    {
+    private struct Wheel {
         public GameObject WheelMesh;
         public WheelCollider WheelCollider;
     }
@@ -22,19 +20,36 @@ public class TruckController : MonoBehaviour
 
     [SerializeField] private float maxSteerAngle = 30f;
 
+    private Vector3 initPos;
+    private Quaternion initRot;
+    private Rigidbody rb;
     private float moveInput;
     private float steerInput;
     private bool brake;
 
-    private void Update()
-    {
+    private void Start() {
+        initPos = transform.position;
+        initRot = transform.rotation;
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void Update() {
         moveInput = Input.GetAxis("Vertical");
         steerInput = Input.GetAxis("Horizontal");
         brake = Input.GetKey(KeyCode.Space);
+
+        if (Input.GetKey(KeyCode.Tab)) {
+            Debug.Log("Tab");
+            transform.position = initPos;
+            transform.rotation = initRot;
+            moveInput = 0;
+            steerInput = 0;
+            brake = false;
+            rb.linearVelocity = Vector3.zero;
+        }
     }
 
-    private void FixedUpdate()
-    {
+    private void FixedUpdate() {
         float motorTorque = brake ? 0f : motorTorquePerWheel * moveInput;
         float brakeTorque = brake ? brakeTorquePerWheel : 0f;
 
@@ -42,19 +57,16 @@ public class TruckController : MonoBehaviour
         ApplyAxle(m_rearWheels, motorTorque, brakeTorque, 0f);
     }
 
-    private void LateUpdate()
-    {
+    private void LateUpdate() {
         AnimateWheels(m_frontWheels);
         AnimateWheels(m_rearWheels);
     }
 
-    private static void ApplyAxle(List<Wheel> wheels, float motorTorque, float brakeTorque, float steerAngle)
-    {
+    private static void ApplyAxle(List<Wheel> wheels, float motorTorque, float brakeTorque, float steerAngle) {
         if (wheels == null)
             return;
 
-        foreach (Wheel wheel in wheels)
-        {
+        foreach (Wheel wheel in wheels) {
             if (wheel.WheelCollider == null)
                 continue;
 
@@ -64,13 +76,11 @@ public class TruckController : MonoBehaviour
         }
     }
 
-    private static void AnimateWheels(List<Wheel> wheels)
-    {
+    private static void AnimateWheels(List<Wheel> wheels) {
         if (wheels == null)
             return;
 
-        foreach (Wheel wheel in wheels)
-        {
+        foreach (Wheel wheel in wheels) {
             if (wheel.WheelCollider == null || wheel.WheelMesh == null)
                 continue;
 
