@@ -56,14 +56,12 @@ public class CarController : MonoBehaviour {
     }
 
     void Move() {
-        //Exercice 4.1: appliquer un moment cin�tique en fonction de moveInput et de maxAcceleration
         foreach (Wheel wheel in wheels) {
             wheel.WheelCollider.motorTorque = moveInput * maxAcceleration;
         }
     }
 
     void Steer() {
-        //Exercice 4.1: appliquer un angle de direction aux roues avant bas� sur steerInput et maxSteerAngle
         foreach (Wheel wheel in wheels) {
             if (wheel.Axel == ECarAxel.Front) {
                 wheel.WheelCollider.steerAngle = maxSteerAngle * steerInput;
@@ -72,7 +70,6 @@ public class CarController : MonoBehaviour {
     }
 
     void Brake() {
-        //Exercice 4.1: appliquer un couple de freinage bas� sur brakeAcceleration, lorsqu'on appuies sur espace, sinon laisser ce couple � 0
         if (Input.GetKey(KeyCode.Space) || moveInput == 0) {
             foreach (Wheel wheel in wheels) {
                 wheel.WheelCollider.brakeTorque = brakeAcceleration;
